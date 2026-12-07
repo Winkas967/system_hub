@@ -14,8 +14,5 @@ public record UsersRequest (
     String email,
 
     @NotBlank(message = "Informe a senha")
-    String password_hash,
-
-    @NotBlank(message = "Informe o status")
-    boolean is_active
+    String password_hash
 ) {}

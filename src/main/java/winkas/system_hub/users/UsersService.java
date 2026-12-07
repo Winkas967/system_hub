@@ -23,18 +23,20 @@ public class UsersService {
             .toList();
     }
 
-    public List<UsersResponse> findById(Integer id) {
-        return usersRepository.findById(id)
-            .stream()
-            .map(this::toResponse)
-            .toList();
-    }
+    public UsersResponse findById(Integer id) {
 
-    public List<UsersResponse> findByName(String name) {
-        return usersRepository.findByName(name)
-            .stream()
-            .map(this::toResponse)
-            .toList();
+    Users users = usersRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+    return toResponse(users);
+}
+
+    public UsersResponse findByName(String name) {
+        
+        Users users = usersRepository.findByName(name)
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+        return toResponse(users);
     }
 
     public UsersResponse create(UsersRequest request) {
@@ -77,11 +79,9 @@ public class UsersService {
     private UsersResponse toResponse(Users users) {
 
         return new UsersResponse(
-                    users.getId(),
                     users.getId_sector(),
                     users.getName(),
                     users.getEmail(),
-                    users.getPassword_hash(),
                     users.is_active()
         );
     }

@@ -31,12 +31,12 @@ public class UsersController {
     }
 
     @GetMapping("/{id}")
-    public List<UsersResponse> findById(Integer id) {
+    public UsersResponse findById(@PathVariable Integer id) {
         return usersService.findById(id);
     }
 
     @GetMapping("/name/{name}")
-    public List<UsersResponse> findByName(String name) {
+    public UsersResponse findByName(@PathVariable String name) {
         return usersService.findByName(name);
     }
 
