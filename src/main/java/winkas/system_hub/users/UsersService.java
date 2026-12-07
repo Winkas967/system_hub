@@ -41,6 +41,7 @@ public class UsersService {
 
         Users users = new Users();
 
+        users.setId_sector(request.id_sector());
         users.setName(request.name().trim());
         users.setEmail(request.email().trim());
         users.setPassword_hash(request.password_hash());
@@ -77,6 +78,7 @@ public class UsersService {
 
         return new UsersResponse(
                     users.getId(),
+                    users.getId_sector(),
                     users.getName(),
                     users.getEmail(),
                     users.getPassword_hash(),

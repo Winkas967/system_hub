@@ -1,12 +1,3 @@
-create table users (
-    id int generated always as identity not null primary key,
-
-    name varchar(50) not null,
-    email varchar(100),
-    password_hash varchar(255) not null,
-    is_active boolean default true not null
-);
-
 create table sector(
     id int generated always as identity not null primary key,
     name varchar(50) not null,
@@ -33,6 +24,19 @@ name varchar(100) not null,
 is_active boolean default true not null,
 created_at timestamptz not null default current_timestamp
 );
+
+create table users (
+    id int generated always as identity not null primary key,
+
+    id_sector int not null,
+    name varchar(50) not null,
+    email varchar(100),
+    password_hash varchar(255) not null,
+    is_active boolean default true not null,
+
+    constraint fk_sector foreign key (id_sector) references sector(id)
+);
+
 
 create table demands(
 id int generated always as identity not null primary key,

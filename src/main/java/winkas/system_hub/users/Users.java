@@ -16,6 +16,9 @@ public class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column (nullable = false)
+    private int id_sector;
+
     @Column(nullable = false)
     private String name;
 

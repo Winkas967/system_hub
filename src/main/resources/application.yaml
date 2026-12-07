@@ -1,6 +1,11 @@
 spring:
   application:
     name: system_hub
+  datasource:
+    url: jdbc:postgresql://localhost:5433/system_hub
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: validate

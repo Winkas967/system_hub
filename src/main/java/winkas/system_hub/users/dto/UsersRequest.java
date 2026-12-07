@@ -4,6 +4,9 @@ import jakarta.validation.constraints.*;
 
 public record UsersRequest (
 
+    @NotBlank(message = "Informe o setor")
+    int id_sector,
+
     @NotBlank(message = "Informe o nome")
     String name,
 
