@@ -2,7 +2,6 @@ package winkas.system_hub.sector;
 
 import java.util.List;
 
-import org.springframework.boot.security.autoconfigure.SecurityProperties.User;
 import org.springframework.stereotype.Service;
 
 import winkas.system_hub.sector.dto.SectorRequest;
