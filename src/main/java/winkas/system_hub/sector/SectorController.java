@@ -32,12 +32,12 @@ public class SectorController {
     }
 
     @GetMapping("/{id}")
-    public List<SectorResponse> findById(Integer id) {
+    public SectorResponse findById(@PathVariable Integer id) {
         return sectorService.findById(id);
     }
 
     @GetMapping("/name/{name}")
-    public List<SectorResponse> findByName(String name) {
+    public SectorResponse findByName(@PathVariable String name) {
         return sectorService.findByName(name);
     }
 

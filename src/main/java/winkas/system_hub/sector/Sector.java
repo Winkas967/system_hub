@@ -25,5 +25,5 @@ public class Sector {
     private String name;
 
     @Column (nullable = false)
-    private boolean is_active;
+    private boolean is_active = true;
 }

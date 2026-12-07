@@ -1,9 +1,9 @@
 package winkas.system_hub.sector;
 
-import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SectorRepository extends JpaRepository<Sector, Integer>{
-    public List<Sector> findByName(String name);
+    public Optional<Sector> findByName(String name);
 }

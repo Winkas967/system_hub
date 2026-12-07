@@ -23,18 +23,20 @@ public class SectorService {
         .toList();
     }
 
-    public List<SectorResponse> findById(Integer id) {
-        return sectorRepository.findById(id)
-        .stream()
-        .map(this::toResponse)
-        .toList();
+    public SectorResponse findById(Integer id) {
+
+        Sector sector = sectorRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+
+        return toResponse(sector);
     }
 
-    public List<SectorResponse> findByName(String name) {
-        return sectorRepository.findByName(name)
-        .stream()
-        .map(this::toResponse)
-        .toList();
+    public SectorResponse findByName(String name) {
+        
+        Sector sector = sectorRepository.findByName(name)
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+        
+            return toResponse(sector);
     }
 
     public SectorResponse create(SectorRequest request) {
