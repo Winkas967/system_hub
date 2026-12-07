@@ -25,10 +25,10 @@ public class UsersService {
 
     public UsersResponse findById(Integer id) {
 
-    Users users = usersRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        Users users = usersRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
-    return toResponse(users);
+        return toResponse(users);
 }
 
     public UsersResponse findByName(String name) {
