@@ -20,14 +20,14 @@ public class System {
     private Integer id;
 
     @Column (nullable = false)
-    String name;
+    private String name;
 
     @Column 
-    String description;
+    private String description;
 
     @Column (nullable = false)
-    String link;
+    private String link;
 
     @Column (nullable = false)
-    boolean is_active;
+    private boolean is_active;
 }

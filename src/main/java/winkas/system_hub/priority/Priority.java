@@ -14,11 +14,11 @@ public class Priority {
     
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer id;
+    private Integer id;
 
     @Column(nullable = false, name = "prioriry")
-    String priority;
+    private String priority;
 
     @Column(nullable = false)
-    int end_date;
+    private int end_date;
 }

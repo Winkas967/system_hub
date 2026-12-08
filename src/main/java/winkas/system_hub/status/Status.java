@@ -19,14 +19,14 @@ public class Status {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer id;
+    private Integer id;
 
     @Column(nullable = false)
-    String name;
+    private String name;
 
-    @Column(nullable = false)
-    boolean is_active;
+    @Column(nullable = false, insertable = false)
+    private boolean is_active = true;
 
-    @Column(nullable = false)
-    OffsetDateTime created_at;
+    @Column(nullable = false, insertable = false, updatable = false)
+    private OffsetDateTime created_at = OffsetDateTime.now();
 }
