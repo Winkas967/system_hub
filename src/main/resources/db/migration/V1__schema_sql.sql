@@ -15,7 +15,7 @@ create table system (
 create table priority(
 id int generated always as identity not null primary key,
 prioriry varchar(30) not null,
-end_date timestamptz not null
+end_date int not null
 );
 
 create table status(
@@ -45,6 +45,8 @@ id_system int not null,
 id_priority int not null,
 id_status int not null,
 created_at timestamptz not null default current_timestamp,
+deadline timestamptz not null,
+completed_at timestamptz,
 title varchar(100) not null,
 description varchar(255) not null,
 
