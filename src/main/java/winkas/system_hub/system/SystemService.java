@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service;
 import winkas.system_hub.system.dto.SystemRequest;
 import winkas.system_hub.system.dto.SystemResponse;
 
-@Service 
+@Service
 public class SystemService {
-    
+
     private final SystemRepository systemRepository;
 
     public SystemService(SystemRepository systemRepository) {
@@ -17,7 +17,7 @@ public class SystemService {
     }
 
     public List<SystemResponse> findAll() {
-        return  systemRepository.findAll()
+        return systemRepository.findAll()
             .stream()
             .map(this::toResponse)
             .toList();
@@ -25,7 +25,7 @@ public class SystemService {
 
     public SystemResponse findById(Integer id) {
 
-        System system = systemRepository.findById(id)
+        Systems system = systemRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
 
         return toResponse(system);
@@ -33,7 +33,7 @@ public class SystemService {
 
     public SystemResponse findByName(String name) {
 
-        System system = systemRepository.findByName(name)
+        Systems system = systemRepository.findByName(name)
             .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
 
         return toResponse(system);
@@ -41,41 +41,42 @@ public class SystemService {
 
     public SystemResponse create(SystemRequest request) {
 
-        System system = new System();
+        Systems system = new Systems();
 
-        system.setName(request.name());
-        system.setDescription(request.description());
-        system.setLink(request.link());
-        system.is_active();
+        system.setName(request.name().trim());
+        system.setDescription(request.description().trim());
+        system.setLink(request.link().trim());
+        system.set_active(true);
 
-        System saved = systemRepository.save(system);
+        Systems saved = systemRepository.save(system);
 
         return toResponse(saved);
     }
 
     public SystemResponse update(SystemRequest request, Integer id) {
 
-        System system = systemRepository.findById(id)
+        Systems system = systemRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
 
         system.setName(request.name().trim());
         system.setDescription(request.description().trim());
         system.setLink(request.link().trim());
-        system.is_active();
+        system.set_active(request.is_active());
 
-        System updateSystem = systemRepository.save(system);
+        Systems updated = systemRepository.save(system);
 
-        return toResponse(updateSystem);
+        return toResponse(updated);
     }
 
     public void delete(Integer id) {
-        System system = systemRepository.findById(id)
+
+        Systems system = systemRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
 
         systemRepository.delete(system);
     }
 
-    public SystemResponse toResponse(System system) {
+    public SystemResponse toResponse(Systems system) {
 
         return new SystemResponse(
             system.getName(),
@@ -85,5 +86,3 @@ public class SystemService {
         );
     }
 }
-
-

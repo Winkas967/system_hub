@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface SystemRepository extends JpaRepository<System, Integer> {
+public interface SystemRepository extends JpaRepository<Systems, Integer> {
     
-    public Optional<System> findByName(String name);
+    public Optional<Systems> findByName(String name);
 }
