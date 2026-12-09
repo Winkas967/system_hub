@@ -2,6 +2,7 @@ package winkas.system_hub.users;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import winkas.system_hub.sector.Sector;
@@ -14,10 +15,12 @@ public class UsersService {
 
     private final SectorRepository sectorRepository;
     private final UsersRepository usersRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsersService(UsersRepository usersRepository, SectorRepository sectorRepository) {
+    public UsersService(UsersRepository usersRepository, SectorRepository sectorRepository, PasswordEncoder passwordEncoder) {
         this.usersRepository = usersRepository;
         this.sectorRepository = sectorRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<UsersResponse> findAll() {
@@ -53,7 +56,9 @@ public class UsersService {
         users.setSector(sector);
         users.setName(request.name().trim());
         users.setEmail(request.email().trim());
-        users.setPassword_hash(request.password_hash());
+        users.setPassword_hash(
+            passwordEncoder.encode(request.password_hash())
+        );
         users.is_active();
 
         Users saved = usersRepository.save(users);
