@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import winkas.system_hub.sector.Sector;
 
 @Entity
 @Table(name = "users")
@@ -16,8 +17,13 @@ public class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column (name = "id_sector", nullable = false)
-    private int id_sector;
+    @ManyToOne
+    @JoinColumn(
+        name = "id_sector",
+        nullable = false,
+        foreignKey = @ForeignKey(name = "fk_users")
+    )
+    Sector sector;
 
     @Column(nullable = false)
     private String name;

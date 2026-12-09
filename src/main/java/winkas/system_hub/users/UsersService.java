@@ -4,16 +4,20 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.sector.Sector;
+import winkas.system_hub.sector.SectorRepository;
 import winkas.system_hub.users.dto.UsersRequest;
 import winkas.system_hub.users.dto.UsersResponse;
 
 @Service
 public class UsersService {
 
+    private final SectorRepository sectorRepository;
     private final UsersRepository usersRepository;
 
-    public UsersService(UsersRepository usersRepository) {
+    public UsersService(UsersRepository usersRepository, SectorRepository sectorRepository) {
         this.usersRepository = usersRepository;
+        this.sectorRepository = sectorRepository;
     }
 
     public List<UsersResponse> findAll() {
@@ -41,9 +45,12 @@ public class UsersService {
 
     public UsersResponse create(UsersRequest request) {
 
+        Sector sector = sectorRepository.findById(request.id_sector())
+            .orElseThrow(() -> new RuntimeException("Nenhum setor foi encontrado"));
+
         Users users = new Users();
 
-        users.setId_sector(request.id_sector());
+        users.setSector(sector);
         users.setName(request.name().trim());
         users.setEmail(request.email().trim());
         users.setPassword_hash(request.password_hash());
@@ -56,9 +63,13 @@ public class UsersService {
 
     public UsersResponse update(UsersRequest request, Integer id) {
         
+        Sector sector = sectorRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Nenhum setor foi encontrado"));
+
         Users users = usersRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
+        users.setSector(sector);
         users.setName(request.name().trim());
         users.setEmail(request.email().trim());
         users.setPassword_hash(request.password_hash());
@@ -79,7 +90,7 @@ public class UsersService {
     private UsersResponse toResponse(Users users) {
 
         return new UsersResponse(
-                    users.getId_sector(),
+                    users.getSector().getId(),
                     users.getName(),
                     users.getEmail(),
                     users.is_active()
