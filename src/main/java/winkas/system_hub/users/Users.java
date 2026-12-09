@@ -28,7 +28,6 @@ public class Users {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = true)
     private String email;
 
     @Column(name = "password_hash", nullable = false)

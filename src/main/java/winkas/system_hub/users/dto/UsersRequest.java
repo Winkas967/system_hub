@@ -9,8 +9,7 @@ public record UsersRequest (
 
     @NotBlank(message = "Informe o nome")
     String name,
-
-    @NotBlank(message = "Informe o email")
+    
     String email,
 
     @NotBlank(message = "Informe a senha")

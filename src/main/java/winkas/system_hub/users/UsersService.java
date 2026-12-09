@@ -55,7 +55,7 @@ public class UsersService {
 
         users.setSector(sector);
         users.setName(request.name().trim());
-        users.setEmail(request.email().trim());
+        users.setEmail(request.email() != null && !request.email().isBlank() ? request.email().trim(): null);
         users.setPassword_hash(
             passwordEncoder.encode(request.password_hash())
         );
