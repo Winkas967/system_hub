@@ -53,6 +53,26 @@ public class StatusService {
         return toResponse(updateStatus);
     }
 
+    public StatusResponse deactivate(Integer id) {
+        Status status = statusRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Status não encontrado"));
+
+        status.set_active(false);
+
+        Status deactivateStatus = statusRepository.save(status);
+        return toResponse(deactivateStatus);
+    }
+
+    public StatusResponse activate(Integer id) {
+        Status status = statusRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Status não encontrado"));
+
+        status.set_active(true);
+
+        Status activateStatus = statusRepository.save(status);
+        return toResponse(activateStatus);
+    }
+
     public void delete(Integer id) {
         Status status = statusRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Nenhum status encontrado"));

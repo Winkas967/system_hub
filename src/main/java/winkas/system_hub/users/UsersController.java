@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -45,13 +46,23 @@ public class UsersController {
         return usersService.create(request);
     }
 
+    @PatchMapping("/deactivate/{id}")
+    public UsersResponse deactivate(@PathVariable Integer id){
+        return usersService.deactivate(id);
+    }
+
+    @PatchMapping("/activate/{id}")
+    public UsersResponse activate(@PathVariable Integer id){
+        return usersService.deactivate(id);
+    }
+
     @PutMapping("/{id}")
     public UsersResponse update(
         @RequestBody UsersRequest request,
         @PathVariable Integer id) {
 
             return usersService.update(request, id);
-        }
+    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {

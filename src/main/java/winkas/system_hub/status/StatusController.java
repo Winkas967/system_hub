@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -43,6 +44,16 @@ public class StatusController {
     @PutMapping("/{id}")
     public StatusResponse update(@RequestBody StatusRequest request, @PathVariable Integer id) {
         return statusService.update(request, id);
+    }
+
+    @PatchMapping("/deactivate/{id}")
+    public StatusResponse deactivate(@PathVariable Integer id) {
+        return statusService.deactivate(id);
+    }
+
+    @PatchMapping("/activate/{id}")
+    public StatusResponse activate(@PathVariable Integer id) {
+        return statusService.activate(id);
     }
 
     @DeleteMapping("/{id}")

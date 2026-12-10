@@ -69,6 +69,26 @@ public class SystemService {
         return toResponse(updated);
     }
 
+    public SystemResponse deactivate(Integer id) {
+        Systems system = systemRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado"));
+            
+        system.set_active(false);
+
+        Systems deactivateSystem = systemRepository.save(system);
+        return toResponse(deactivateSystem);
+    }
+
+    public SystemResponse activate(Integer id) {
+        Systems system = systemRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado"));
+
+        system.set_active(true);
+
+        Systems activeSystem = systemRepository.save(system);
+        return toResponse(activeSystem);
+    }
+
     public void delete(Integer id) {
 
         Systems system = systemRepository.findById(id)

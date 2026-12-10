@@ -86,6 +86,26 @@ public class UsersService {
         return toResponse(updateUser);
     }
 
+    public UsersResponse deactivate(Integer id) {
+        Users user = usersRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
+
+        user.set_active(false);
+
+        Users deactivateUser = usersRepository.save(user);
+        return toResponse(deactivateUser);
+    }
+
+    public UsersResponse activate(Integer id) {
+        Users user = usersRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
+
+        user.set_active(true);
+
+        Users activateUser = usersRepository.save(user);
+        return toResponse(activateUser);
+    }
+
     public void delete(Integer id) {
         Users users = usersRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
