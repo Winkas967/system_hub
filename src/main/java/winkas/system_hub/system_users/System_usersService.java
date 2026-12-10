@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.system.SystemRepository;
 import winkas.system_hub.system.Systems;
 import winkas.system_hub.system_users.dto.System_usersRequest;
@@ -34,10 +35,10 @@ public class System_usersService {
     public System_usersResponse create(System_usersRequest request) {
 
         Systems system = systemRepository.findById(request.id_system())
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado"));
 
         Users users = usersRepository.findById(request.id_users())
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado"));
 
         System_users system_users = new System_users();
 

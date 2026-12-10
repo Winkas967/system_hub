@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.priority.dto.PriorityRequest;
 import winkas.system_hub.priority.dto.PriorityResponse;
 
@@ -25,7 +26,7 @@ public class PriorityService {
 
     public PriorityResponse findByPriority(String prioriry) {
         Priority priority =  priorityRepository.findByPriority(prioriry)
-            .orElseThrow(() -> new RuntimeException("Nenhuma prioridade encontrada."));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhuma prioridade encontrada."));
 
         return toResponse(priority);
     }
@@ -45,7 +46,7 @@ public class PriorityService {
     public PriorityResponse update(PriorityRequest request, String prioriry) {
 
         Priority priority = priorityRepository.findByPriority(prioriry)
-            .orElseThrow(() ->  new RuntimeException("Nenhuma prioridade foi encontrada"));
+            .orElseThrow(() ->  new ResourceNotFoundException("Nenhuma prioridade foi encontrada"));
 
         priority.setPriority(request.prioriry().trim());
         priority.setEnd_date(request.end_date());
@@ -57,7 +58,7 @@ public class PriorityService {
 
     public void delete(Integer id) {
         Priority priority = priorityRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Prioridade não encontrada"));
+            .orElseThrow(() -> new ResourceNotFoundException("Prioridade não encontrada"));
 
         priorityRepository.delete(priority);
     }

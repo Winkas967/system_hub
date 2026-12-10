@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.system.dto.SystemRequest;
 import winkas.system_hub.system.dto.SystemResponse;
 
@@ -26,7 +27,7 @@ public class SystemService {
     public SystemResponse findById(Integer id) {
 
         Systems system = systemRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado."));
 
         return toResponse(system);
     }
@@ -34,7 +35,7 @@ public class SystemService {
     public SystemResponse findByName(String name) {
 
         Systems system = systemRepository.findByName(name)
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado."));
 
         return toResponse(system);
     }
@@ -56,7 +57,7 @@ public class SystemService {
     public SystemResponse update(SystemRequest request, Integer id) {
 
         Systems system = systemRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado."));
 
         system.setName(request.name().trim());
         system.setDescription(request.description().trim());
@@ -71,7 +72,7 @@ public class SystemService {
     public void delete(Integer id) {
 
         Systems system = systemRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado."));
 
         systemRepository.delete(system);
     }

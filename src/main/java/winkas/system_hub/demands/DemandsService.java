@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import winkas.system_hub.demands.dto.DemandsRequest;
 import winkas.system_hub.demands.dto.DemandsResponse;
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.priority.PriorityRepository;
 import winkas.system_hub.status.StatusRepository;
 import winkas.system_hub.system.SystemRepository;
@@ -48,7 +49,7 @@ public class DemandsService {
 
     public DemandsResponse findById(Integer id) {
         Demands demands = demandsRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhuma demanda foi encontrada"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhuma demanda foi encontrada"));
 
         return toResponse(demands);
     }
@@ -57,16 +58,16 @@ public class DemandsService {
 public DemandsResponse create(DemandsRequest request) {
 
     Users users = usersRepository.findById(request.id_users())
-        .orElseThrow(() -> new RuntimeException("Nenhum usuário encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum usuário encontrado"));
 
     Systems systems = systemsRepository.findById(request.id_system())
-        .orElseThrow(() -> new RuntimeException("Nenhum sistema encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum sistema encontrado"));
 
     Priority priority = priorityRepository.findById(request.id_priority())
-        .orElseThrow(() -> new RuntimeException("Nenhuma prioridade encontrada"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhuma prioridade encontrada"));
 
     Status status = statusRepository.findById(request.id_status())
-        .orElseThrow(() -> new RuntimeException("Nenhum status encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum status encontrado"));
 
     OffsetDateTime createdAt = OffsetDateTime.now();
 
@@ -97,19 +98,19 @@ public DemandsResponse create(DemandsRequest request) {
 public DemandsResponse update(DemandsRequest request, Integer id) {
 
     Demands demands = demandsRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Nenhuma demanda encontrada"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhuma demanda encontrada"));
 
     Users users = usersRepository.findById(request.id_users())
-        .orElseThrow(() -> new RuntimeException("Nenhum usuário encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum usuário encontrado"));
 
     Systems systems = systemsRepository.findById(request.id_system())
-        .orElseThrow(() -> new RuntimeException("Nenhum sistema encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum sistema encontrado"));
 
     Priority priority = priorityRepository.findById(request.id_priority())
-        .orElseThrow(() -> new RuntimeException("Nenhuma prioridade encontrada"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhuma prioridade encontrada"));
 
     Status status = statusRepository.findById(request.id_status())
-        .orElseThrow(() -> new RuntimeException("Nenhum status encontrado"));
+        .orElseThrow(() -> new ResourceNotFoundException("Nenhum status encontrado"));
 
     demands.setUsers(users);
     demands.setSystem(systems);
@@ -131,7 +132,7 @@ public DemandsResponse update(DemandsRequest request, Integer id) {
 
     public DemandsResponse updateDate(Integer id) {
         Demands demands = demandsRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhuma demanda foi encontrada"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhuma demanda foi encontrada"));
 
         demands.setCompleted_at(OffsetDateTime.now());
 

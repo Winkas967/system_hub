@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.feedback.dto.FeedbackRequest;
 import winkas.system_hub.feedback.dto.FeedbackResponse;
 import winkas.system_hub.system.SystemRepository;
@@ -30,7 +31,7 @@ public class FeedbackService {
 
     public FeedbackResponse findById(Integer id) {
         Feedback feedback =  feedbackRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhum Feedback encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhum Feedback encontrado"));
 
         return toResponse(feedback);
     }
@@ -38,7 +39,7 @@ public class FeedbackService {
     public FeedbackResponse create(FeedbackRequest request) {
 
         Systems system = systemRepository.findById(request.id_system())
-            .orElseThrow(() -> new RuntimeException("Sistema não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Sistema não encontrado"));
 
         Feedback feedback = new Feedback();
 

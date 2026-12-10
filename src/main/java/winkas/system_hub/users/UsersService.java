@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.sector.Sector;
 import winkas.system_hub.sector.SectorRepository;
 import winkas.system_hub.users.dto.UsersRequest;
@@ -33,7 +34,7 @@ public class UsersService {
     public UsersResponse findById(Integer id) {
 
         Users users = usersRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         return toResponse(users);
 }
@@ -41,7 +42,7 @@ public class UsersService {
     public UsersResponse findByName(String name) {
         
         Users users = usersRepository.findByName(name)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         return toResponse(users);
     }
@@ -49,7 +50,7 @@ public class UsersService {
     public UsersResponse create(UsersRequest request) {
 
         Sector sector = sectorRepository.findById(request.id_sector())
-            .orElseThrow(() -> new RuntimeException("Nenhum setor foi encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhum setor foi encontrado"));
 
         Users users = new Users();
 
@@ -69,10 +70,10 @@ public class UsersService {
     public UsersResponse update(UsersRequest request, Integer id) {
         
         Sector sector = sectorRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhum setor foi encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhum setor foi encontrado"));
 
         Users users = usersRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         users.setSector(sector);
         users.setName(request.name().trim());
@@ -87,7 +88,7 @@ public class UsersService {
 
     public void delete(Integer id) {
         Users users = usersRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
 
         usersRepository.delete(users);
     }

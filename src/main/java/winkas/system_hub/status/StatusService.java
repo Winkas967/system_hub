@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.status.dto.StatusRequest;
 import winkas.system_hub.status.dto.StatusResponse;
 
@@ -26,7 +27,7 @@ public class StatusService {
 
     public StatusResponse findByName(@PathVariable  String name) {
         Status status = statusRepository.findByName(name)
-            .orElseThrow(() -> new RuntimeException("Status não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Status não encontrado."));
 
         return toResponse(status);
     }
@@ -43,7 +44,7 @@ public class StatusService {
 
     public StatusResponse update(StatusRequest request, Integer id) {
         Status status = statusRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhum status encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhum status encontrado"));
 
         status.setName(request.name().trim());
 
@@ -54,7 +55,7 @@ public class StatusService {
 
     public void delete(Integer id) {
         Status status = statusRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Nenhum status encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Nenhum status encontrado"));
 
         statusRepository.delete(status);
     }

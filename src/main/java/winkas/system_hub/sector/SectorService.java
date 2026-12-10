@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import winkas.system_hub.exceptions.ResourceNotFoundException;
 import winkas.system_hub.sector.dto.SectorRequest;
 import winkas.system_hub.sector.dto.SectorResponse;
 
@@ -26,7 +27,7 @@ public class SectorService {
     public SectorResponse findById(Integer id) {
 
         Sector sector = sectorRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
 
         return toResponse(sector);
     }
@@ -34,7 +35,7 @@ public class SectorService {
     public SectorResponse findByName(String name) {
         
         Sector sector = sectorRepository.findByName(name)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+            .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
         
             return toResponse(sector);
     }
@@ -54,7 +55,7 @@ public class SectorService {
     public SectorResponse update(SectorRequest request, Integer id) {
 
         Sector sector = sectorRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Setor não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Setor não encontrado"));
 
         sector.setName(request.name().trim());
         sector.is_active();
@@ -66,7 +67,7 @@ public class SectorService {
 
     public void delete(Integer id) {
         Sector sector = sectorRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Setor não encontrado"));
+            .orElseThrow(() -> new ResourceNotFoundException("Setor não encontrado"));
 
         sectorRepository.delete(sector);
     }
