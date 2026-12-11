@@ -28,6 +28,6 @@ public class Systems {
     @Column (nullable = false)
     private String link;
 
-    @Column (nullable = false, updatable = false)
+    @Column (nullable = false, insertable = false)
     private boolean is_active = true;
 }

@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.service.annotation.PatchExchange;
 
 import winkas.system_hub.system.dto.SystemRequest;
 import winkas.system_hub.system.dto.SystemResponse;
@@ -59,7 +58,7 @@ public class SystemController {
         return systemService.deactivate(id);
     }
 
-    @PatchMapping("/activated/{id}")
+    @PatchMapping("/activate/{id}")
     public SystemResponse activated(@PathVariable Integer id){
         return systemService.activate(id);
     }
