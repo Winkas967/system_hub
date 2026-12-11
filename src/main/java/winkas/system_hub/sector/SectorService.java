@@ -45,7 +45,6 @@ public class SectorService {
         Sector sector = new Sector();
 
         sector.setName(request.name());
-        sector.set_active(request.is_active());
 
         Sector saved = sectorRepository.save(sector);
 

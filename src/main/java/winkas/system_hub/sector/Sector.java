@@ -24,6 +24,6 @@ public class Sector {
     @Column (nullable = false)
     private String name;
 
-    @Column (nullable = false)
+    @Column (nullable = false, insertable = false)
     private boolean is_active = true;
 }

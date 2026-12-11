@@ -29,15 +29,24 @@ public class AuthService {
 
     public LoginResponse login(LoginRequest request) {
 
-        Users user = usersRepository.findByName(request.name())
-            .orElseThrow(() ->
-                new BadCredentialsException("Usuário ou senha inválidos"));
-        if (!passwordEncoder.matches(request.password(), user.getPassword_hash())) {
-            throw new BadCredentialsException("Usuário ou senha inválidos");
-        }
+    Users user = usersRepository.findByName(request.name())
+        .orElseThrow(() ->
+            new BadCredentialsException("Usuário ou senha inválidos")
+        );
 
-        String token = jwtService.generateToken(user.getName());
+    if (!user.is_active() || !user.getSector().is_active()) {
+        throw new BadCredentialsException("Usuário ou senha inválidos");
+    }
 
-        return new LoginResponse(token, "Bearer");
+    if (!passwordEncoder.matches(
+        request.password(),
+        user.getPassword_hash()
+    )) {
+        throw new BadCredentialsException("Usuário ou senha inválidos");
+    }
+
+    String token = jwtService.generateToken(user.getName());
+
+    return new LoginResponse(token, "Bearer");
     }
 }

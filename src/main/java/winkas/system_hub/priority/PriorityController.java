@@ -3,6 +3,7 @@ package winkas.system_hub.priority;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -36,16 +37,19 @@ public class PriorityController {
         return priorityService.findByPriority(prioriry);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping 
     public PriorityResponse create(@RequestBody PriorityRequest request) {
         return priorityService.create(request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{prioriry}")
     public PriorityResponse update(@RequestBody PriorityRequest request, @PathVariable String prioriry) {
         return priorityService.update(request, prioriry);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 

@@ -3,6 +3,7 @@ package winkas.system_hub.sector;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,26 +27,31 @@ public class SectorController {
         this.sectorService = sectorService;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<SectorResponse> findAll() {
         return sectorService.findAll();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public SectorResponse findById(@PathVariable Integer id) {
         return sectorService.findById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/name/{name}")
     public SectorResponse findByName(@PathVariable String name) {
         return sectorService.findByName(name);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping 
     public SectorResponse create(@RequestBody SectorRequest request) {
         return sectorService.create(request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public SectorResponse update(
         @RequestBody  SectorRequest request,
@@ -54,6 +60,7 @@ public class SectorController {
             return sectorService.update(request, id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 

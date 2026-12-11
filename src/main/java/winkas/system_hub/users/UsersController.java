@@ -3,6 +3,7 @@ package winkas.system_hub.users;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -26,36 +27,43 @@ public class UsersController {
         this.usersService = usersService;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<UsersResponse> findAll() {
         return usersService.findAll();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public UsersResponse findById(@PathVariable Integer id) {
         return usersService.findById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/name/{name}")
     public UsersResponse findByName(@PathVariable String name) {
         return usersService.findByName(name);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping 
     public UsersResponse create(@RequestBody UsersRequest request) {
         return usersService.create(request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/deactivate/{id}")
     public UsersResponse deactivate(@PathVariable Integer id){
         return usersService.deactivate(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/activate/{id}")
     public UsersResponse activate(@PathVariable Integer id){
         return usersService.deactivate(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public UsersResponse update(
         @RequestBody UsersRequest request,
@@ -64,6 +72,7 @@ public class UsersController {
             return usersService.update(request, id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 

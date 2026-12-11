@@ -3,6 +3,7 @@ package winkas.system_hub.status;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -36,26 +37,31 @@ public class StatusController {
         return statusService.findByName(name);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping 
     public StatusResponse create(@RequestBody StatusRequest request) {
         return statusService.create(request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public StatusResponse update(@RequestBody StatusRequest request, @PathVariable Integer id) {
         return statusService.update(request, id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/deactivate/{id}")
     public StatusResponse deactivate(@PathVariable Integer id) {
         return statusService.deactivate(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/activate/{id}")
     public StatusResponse activate(@PathVariable Integer id) {
         return statusService.activate(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 

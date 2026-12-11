@@ -2,6 +2,7 @@ package winkas.system_hub.system_users;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,6 +26,7 @@ public class System_usersController {
         return system_usersService.findAll();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public System_usersResponse create(@RequestBody System_usersRequest request) {
         return system_usersService.create(request);
